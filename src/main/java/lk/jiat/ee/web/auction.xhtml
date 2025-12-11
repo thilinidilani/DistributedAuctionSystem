@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Auction Detail</title>
+</h:head>
+<h:body>
+    <h2>#{auctionDetailBean.auction.itemName}</h2>
+    <p>Ends at: #{auctionDetailBean.auction.endTime}</p>
+    <p>Current Highest Bid: $#{auctionDetailBean.auction.currentHighestBid}</p>
+
+    <h:form>
+        <h:inputText value="#{auctionDetailBean.bidAmount}" />
+        <h:commandButton value="Place Bid" action="#{auctionDetailBean.placeBid}" />
+    </h:form>
+
+    <h:messages />
+</h:body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Active Auctions</title>
+</h:head>
+<h:body>
+    <h1>Active Auctions</h1>
+
+    <h:dataTable value="#{auctionController.allAuctions}" var="auction" border="1">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{auction.auctionId}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Item</f:facet>
+            #{auction.itemName}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Ends At</f:facet>
+            #{auction.endTime}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Highest Bid</f:facet>
+            #{auction.currentHighestBid}
+        </h:column>
+    </h:dataTable>
+
+    <h:link outcome="index" value="Back to Home"/>
+</h:body>
+</html>
